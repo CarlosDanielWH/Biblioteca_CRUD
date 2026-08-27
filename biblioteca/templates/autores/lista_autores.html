@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h3>Panel De Autores</h3>
+
+<a class="btn btn-primary" href="{% url crear_url %}"> Nuevo +</a>
+<br>
+<h3>Hola, esta es la vista de {{ vista_type }}</h3>
+<br>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <td>Id. Autor</td>
+            <td>Nombre</td>
+            <td>apellidos</td>
+            <td>email</td>
+            <td>Acciones</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% if autores %}
+
+        {% for autor in autores %}
+        <tr>
+            <td>{{ autor.id }}</td>
+            <td>{{ autor.nombre }}</td>
+            <td>{{ autor.apellidos }}</td>
+            <td>{{ autor.email }}</td>
+            <td>
+                <a class="btn btn-primary" href="{% url editar_url autor.id %}">Editar</a>
+                <a class="btn btn-danger" href="{% url eliminar_url autor.id %}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+
+        {% else %}
+        <h1>No Hay Autores Registrados</h1>
+
+        {% endif %}
+    </tbody>
+
+    
+</table>
+
+{% endblock %}
+
+

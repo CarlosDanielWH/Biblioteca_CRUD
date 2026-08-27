@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h3>Panel De Libros</h3>
+
+<a class="btn btn-primary" href="{% url crear_url %}"> Nuevo +</a>
+<br>
+<br>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <td>Id. Libro</td>
+            <td>Titulo</td>
+            <td>Editor</td>
+            <td>Fecha de publicacion</td>
+            <td>Portada</td>
+            <td>Acciones</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        <h3>Hola, esta es la vista de {{ vista_type }}</h3>
+        {% if libros %}
+      {#  {% if object_list %} #}
+
+        {% for libro in libros %}
+        <tr>
+            <td>{{ libro.id }}</td>
+            <td>{{ libro.titulo }}</td>
+            <td>{{ libro.editor }}</td>
+            <td>{{ libro.fecha_publicacion }}</td>
+            <td>
+                {% if libro.portada%}
+                <img src="{{ libro.portada.url }}" alt="{{ libro.titulo }}" style="height: 90px; object-fit: cover; "/>
+                {%else%}
+                    sin imagen
+                {% endif %}
+            </td>
+            <td>
+                <a class="btn btn-primary" href="{% url editar_url libro.id %}">Editar</a>
+                <a class="btn btn-danger" href="{% url eliminar_url libro.id %}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+
+        {% else %}
+        <h1>No Hay Libros Registrados</h1>
+
+        {% endif %}
+    </tbody>
+
+    
+</table>
+
+{% endblock %}
+
+

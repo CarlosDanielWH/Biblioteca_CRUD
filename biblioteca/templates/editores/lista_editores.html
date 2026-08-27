@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h3>Panel De Editores</h3>
+<a class="btn btn-primary" href="{% url crear_url %}"> Nuevo +</a>
+<br>
+<h3>Hola, esta es la vista de {{ vista_type }}</h3>
+<br>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <td>Id. Editor</td>
+            <td>Nombre</td>
+            <td>Domicilio</td>
+            <td>Pais</td>
+            <td>Website</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% if editores %}
+
+        {% for editor in editores %}
+        <tr>
+            <td>{{ editor.id }}</td>
+            <td>{{ editor.nombre }}</td>
+            <td>{{ editor.domicilio }}</td>
+            <td>{{ editor.pais }}</td>
+            <td>{{ editor.website}}</td>
+            <td>
+                <a class="btn btn-primary" href="{% url editar_url editor.id %}">Editar</a>
+                <a class="btn btn-danger" href="{% url eliminar_url editor.id %}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+
+        {% else %}
+        <h1>No Hay Editores registrados</h1>
+
+        {% endif %}
+    </tbody>
+
+    
+</table>
+
+{% endblock %}
+
+

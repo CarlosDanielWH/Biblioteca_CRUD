@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style type="text/css">
+
+    ul.errorlist {
+        margin: 0;
+        padding: 0;
+    }
+    .errorlist li{
+        background-color: red;
+        color: white;
+        display: block;
+        font-size: 10px;
+        margin: 0 0 3px;
+        padding: 4px 5px;
+    }
+
+    .field {
+    margin-bottom: 15px;
+    }
+
+    .field label {
+    display: block;
+    margin-bottom: 5px;
+    }
+</style>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <h3>Hola, esta es la vista de {{ vista_type }}</h3>
+    
+    <div class="field">
+            {{ form.nombre.errors }}
+                <label for="id_nombre">Nombre:</label>
+            {{ form.nombre }}
+        </div>
+
+        <div class="field">
+            {{ form.apellidos.errors }}
+                <label for="id_apellidos">Apellidos:</label>
+            {{ form.apellidos }}
+        </div>
+
+        <div class="field">
+            {{ form.email.errors }}
+                <label for="id_email">E-mail:</label>
+            {{ form.email }}
+
+        </div>
+
+    <input type="submit" value="Guardar" class="btn btn-primary">
+    <a href="{% url cancelar_button %}" class="btn btn-danger">Cancelar</a>
+
+</form>
+{% endblock %}

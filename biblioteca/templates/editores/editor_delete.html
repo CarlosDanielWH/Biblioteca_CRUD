@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    <h3>Hola, esta es la vista de {{ vista_type }}</h3>
+    <h3>¿Esta seguro de eliminar el registro de {{ object.nombre }}?</h3>
+
+    <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+    <a class="btn btn-default" href="{% url cancelar_button %}">Cancelar</a>
+
+</form>
+
+{% endblock %}

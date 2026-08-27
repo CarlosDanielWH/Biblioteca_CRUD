@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/styles.css">
+    <title>Contactanos</title>
+</head>
+
+<style type="text/css">
+
+    .field {
+    margin-bottom: 15px;
+    }
+
+    .field label {
+    display: block;
+    margin-bottom: 5px;
+    }
+
+    ul.errorlist {
+        margin: 0;
+        padding: 0;
+    }
+    .errorlist li{
+        background-color: red;
+        color: white;
+        display: block;
+        font-size: 10px;
+        margin: 0 0 3px;
+        padding: 4px 5px;
+    }
+</style>
+
+<body>
+    <h1>Contactanos</h1>
+
+{% if form.errors %}
+    <p style="color:red">Corrija los errores</p>
+{% endif %}
+
+    <form action="" method="post">
+        {% csrf_token%}
+        <div class="field">
+            {{ form.asunto.errors }}
+                <label for="id_asunto">Asunto:</label>
+            {{ form.asunto }}
+        </div>
+
+        <div class="field">
+            {{ form.email.errors }}
+                <label for="id_email">E-mail:</label>
+            {{ form.email }}
+        </div>
+
+        <div class="field">
+            {{ form.mensaje.errors }}
+                <label for="id_mensaje">mensaje:</label>
+            {{ form.mensaje }}
+        </div>
+
+        <input type="submit" value="enviar">
+    </form>
+</body>
+</html>
+
+{% comment %}
+{% if errors %}
+    <ul>
+        {% for error in errors %}
+            <li>{{ error }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<form action="/contactos/" method="post"> 
+    {% csrf_token %}
+    <p>Asunto: <input type="text" name="asunto" value="{{ asunto }}"></p>
+    <p>E-mail:(Opcional) <input type="text" name="email" value="{{ email }}"></p>
+    <p>Mensaje: <textarea name="Mensaje" rows="10" cols="50" value="{{ mensaje }}"></textarea></p>
+    <input type="submit" value="Enviar">
+</form> 
+{% endcomment%}
+
+{% endblock %}

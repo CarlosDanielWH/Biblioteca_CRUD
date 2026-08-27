@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; margin-top: 50px;">
+    <h1>Bienvenido a mi biblioteca</h1>
+
+        {% if errors %}
+            <ul>
+                {% for error in errors %}
+                    <li style="list-style: none; padding: 0; color: red;">{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif%}
+
+    <form action="/buscar/" method="get">
+        <input type="text" name="q" placeholder="Buscar libro..."  style="padding: 8px; width: 250px;">
+        <input class="btn btn-primary" type="submit" value="Buscar">
+    </form>
+    <br>
+</div>
+    
+{% endblock %}
