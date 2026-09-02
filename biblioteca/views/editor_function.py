@@ -2,6 +2,10 @@ from django.shortcuts import render, redirect
 
 from biblioteca.models import Editor
 from biblioteca.forms import EditorForm
+from django.contrib import messages
+from django.utils.html import format_html
+from django.urls import reverse
+
 
 def listar_editores(request):
     editores = Editor.objects.all()
@@ -18,6 +22,16 @@ def crear_editores(request):
         form = EditorForm(request.POST)
         if form.is_valid():
             form.save()
+
+            messages.success(request, "El editor " + format_html(
+             '<a href="{}">{}</a>', 
+             reverse('biblioteca:editor_editar_function', 
+                     kwargs={
+                         'pk': form.instance.pk
+                         }
+                     ), 
+                     form.cleaned_data['nombre']
+                     ) + " ha sido creado exitosamente.")
             return redirect('biblioteca:editor_listar_function')
     else:
         form = EditorForm()
@@ -33,6 +47,15 @@ def editar_editores(request, pk):
         form = EditorForm(request.POST, instance=editor)
         if form.is_valid():
             form.save()
+            messages.success(request, "El editor " + format_html(
+                            '<a href="{}">{}</a>', 
+                            reverse('biblioteca:editor_editar_function', 
+                                    kwargs={
+                                        'pk': form.instance.pk
+                                        }
+                                    ),
+                            form.cleaned_data['nombre']
+                            ) + " ha sido actualizado exitosamente.")
             return redirect('biblioteca:editor_listar_function')
     else:
         form = EditorForm(instance=editor)
@@ -46,6 +69,9 @@ def eliminar_editores(request, pk):
     editor = Editor.objects.get(pk=pk)
     if request.method == 'POST':
         editor.delete()
+        
+        messages.success(request, 'El editor fue eliminado exitosamente.')
+
         return redirect('biblioteca:editor_listar_function')
     else:
         return render(request, 'editores/editor_delete.html', {

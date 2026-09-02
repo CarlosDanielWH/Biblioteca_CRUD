@@ -30,7 +30,13 @@
             <td>{{ libro.id }}</td>
             <td>{{ libro.titulo }}</td>
             <td>{{ libro.editor }}</td>
-            <td>{{ libro.fecha_publicacion }}</td>
+            <td>
+                {% if libro.fecha_publicacion %}
+                    {{ libro.fecha_publicacion }}
+                {% else %}
+                    Sin fecha registrada
+                {% endif%}
+            </td>
             <td>
                 {% if libro.portada%}
                 <img src="{{ libro.portada.url }}" alt="{{ libro.titulo }}" style="height: 90px; object-fit: cover; "/>

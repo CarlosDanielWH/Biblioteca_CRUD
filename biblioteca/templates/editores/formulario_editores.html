@@ -10,8 +10,8 @@
         padding: 0;
     }
     .errorlist li{
-        background-color: red;
-        color: white;
+        background-color: #a94442;
+        color: #f2dede;
         display: block;
         font-size: 10px;
         margin: 0 0 3px;
@@ -28,7 +28,7 @@
     }
 </style>
 
-<form method="post" enctype="multipart/form-data">
+<form method="post" enctype="multipart/form-data" novalidate>
     {% csrf_token %}
 
     <h3>Hola, esta es la vista de {{ vista_type }}</h3>
@@ -40,21 +40,25 @@
         </div>
 
         <div class="field">
+            {{ form.domicilio.errors}}
                 <label for="id_email">Domicilio:</label>
             {{ form.domicilio }}
         </div>
 
         <div class="field">
+            {{form.ciudad.errors}}
                 <label for="id_mensaje">Ciudad:</label>
             {{ form.ciudad }}
         </div>
 
         <div class="field">
+            {{ form.estado.errors }}
                 <label for="id_asunto">Estado:</label>
             {{ form.estado }}
         </div>
 
         <div class="field">
+            {{ form.pais.errors}}
                 <label for="id_email">Pais:</label>
             {{ form.pais }}
         </div>

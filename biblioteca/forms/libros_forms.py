@@ -1,5 +1,6 @@
 from django import forms
 from biblioteca.models import Libro
+import datetime
 
 class LibroForm(forms.ModelForm):
 
@@ -44,5 +45,19 @@ class LibroForm(forms.ModelForm):
                     #                                          'placeholder': 'DD/MM/YYYY',}),
                   'portada': forms.ClearableFileInput(),
              }
+
+     def clean_fecha_publicacion(self):
+          fecha_publicacion = self.cleaned_data.get('fecha_publicacion')
+          hoy = datetime.date.today()
+
+          if fecha_publicacion and fecha_publicacion > hoy:
+               raise forms.ValidationError('La fecha de publicacion no puede ser mayor a la fecha actual.')
+          
+          elif fecha_publicacion and fecha_publicacion < datetime.date(1900, 1, 1):
+               raise forms.ValidationError('La fecha de publicacion no puede ser menor a 01/01/1900.')
+
+          return fecha_publicacion
+
+     
 
         

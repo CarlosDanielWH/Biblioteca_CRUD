@@ -3,6 +3,10 @@ from django.shortcuts import render, redirect
 from biblioteca.models import Autor
 from biblioteca.forms import AutorForm
 
+from django.contrib import messages
+from django.utils.html import format_html
+from django.urls import reverse
+
 def listar_autores(request):
     autores = Autor.objects.all()
     return render(request, 'autores/lista_autores.html', {
@@ -18,6 +22,16 @@ def crear_autores(request):
         form = AutorForm(request.POST)
         if form.is_valid():
             form.save()
+
+            messages.success(request, "El autor " + format_html(
+             '<a href="{}">{}</a>', 
+             reverse('biblioteca:autor_editar_function', 
+                     kwargs={
+                         'pk': form.instance.pk
+                         }
+                     ), 
+                     form.cleaned_data['nombre']
+                     ) + " ha sido creado exitosamente.")
             return redirect('biblioteca:autor_listar_function')
     else:
         form = AutorForm()
@@ -33,6 +47,17 @@ def editar_autores(request, pk):
         form = AutorForm(request.POST, instance=autor)
         if form.is_valid():
             form.save()
+
+            messages.success(request, "El autor " + format_html(
+             '<a href="{}">{}</a>', 
+             reverse('biblioteca:autor_editar_function', 
+                     kwargs={
+                         'pk': form.instance.pk
+                         }
+                     ), 
+                     form.cleaned_data['nombre']
+                     ) + " ha sido actualizado exitosamente.")
+            
             return redirect('biblioteca:autor_listar_function')
     else:
         form = AutorForm(instance=autor)
@@ -46,6 +71,9 @@ def eliminar_autores(request, pk):
     autor = Autor.objects.get(pk=pk)
     if request.method == 'POST':
         autor.delete()
+
+        messages.success(request, 'El autor fue eliminado exitosamente.')
+        
         return redirect('biblioteca:autor_listar_function')
     else:
         return render(request, 'autores/autor_delete.html', {

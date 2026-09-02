@@ -8,9 +8,9 @@
     {% endblock %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="{%  static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/css/bootstrap-datetimepicker.min.css">
-    <title>{% block title %} Document {% endblock %}</title>
+    <title>{% block title %} Biblioteca {% endblock %}</title>
 </head>
 <body>
 <div class="container">
@@ -30,27 +30,21 @@
                             <li class="dropdown">
                               <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Libros<span class="caret"></span></a>
                               <ul class="dropdown-menu" role="menu">
-                               <li><a href="{% url 'biblioteca:libro_crear' %}">Registrar con clases</a></li>
                                <li><a href="{% url 'biblioteca:libro_listar' %}">Listar con clases</a></li>
-                               <li><a href="{% url 'biblioteca:libro_crear_function' %}">Registrar con funciones</a></li>
                                <li><a href="{% url 'biblioteca:libro_listar_function' %}">Listar con funciones</a></li>
                               </ul>
                             </li>
                              <li class="dropdown">
                               <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Autores<span class="caret"></span></a>
                               <ul class="dropdown-menu" role="menu">
-                                 <li><a href="{% url 'biblioteca:autor_crear' %}">Registrar con clases</a></li>
                                  <li><a href="{% url 'biblioteca:autor_listar' %}">Listar con clases</a></li>
-                                 <li><a href="{% url 'biblioteca:autor_crear_function' %}">Registrar con funciones</a></li>
                                  <li><a href="{% url 'biblioteca:autor_listar_function' %}">Listar con funciones</a></li>
                               </ul>
                              </li>
                              <li class="dropdown">
                               <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Editores<span class="caret"></span></a>
                               <ul class="dropdown-menu" role="menu">
-                                 <li><a href="{% url 'biblioteca:editor_crear' %}">Registrar con clases</a></li>
                                  <li><a href="{% url 'biblioteca:editor_listar' %}">Listar con clases</a></li>
-                                 <li><a href="{% url 'biblioteca:editor_crear_function' %}">Registrar con funciones</a></li>
                                  <li><a href="{% url 'biblioteca:editor_listar_function' %}">Listar con funciones</a></li>
                               </ul>
                              </li>
@@ -73,6 +67,16 @@
       </div>
           {% endblock %}
 
+
+    {% if messages %}
+
+        {% for message in messages %}
+            <div class="alert alert-success">
+                {{ message | safe }}
+            </div>
+        {% endfor %}
+
+    {% endif %}
 
     {%block content %}
         <div class="well well-sm">

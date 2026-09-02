@@ -1,6 +1,11 @@
 from django.shortcuts import render, redirect
+from django.urls import reverse
 from biblioteca.models import Libro
 from biblioteca.forms import LibroForm
+from django.contrib import messages
+from django.utils.html import format_html
+
+
 
 
 def listar_libros(request):
@@ -19,6 +24,17 @@ def crear_libros(request):
           form = LibroForm(request.POST, request.FILES)
           if form.is_valid():
                form.save()
+
+               messages.success(request, "El libro " + format_html(
+                '<a href="{}">{}</a>', 
+                reverse('biblioteca:libro_editar_function', 
+                        kwargs={
+                            'pk': form.instance.pk
+                            }
+                        ), 
+                        form.cleaned_data['titulo']
+                        ) + " ha sido creado exitosamente.")
+               
                return redirect('biblioteca:libro_listar_function')
      else:
           form = LibroForm()
@@ -34,6 +50,17 @@ def editar_libros(request, pk):
           form = LibroForm(request.POST, request.FILES, instance=libro)
           if form.is_valid():
                form.save()
+
+               messages.success(request, "El libro " + format_html(
+                               '<a href="{}">{}</a>', 
+                               reverse('biblioteca:libro_editar_function', 
+                                       kwargs={
+                                           'pk': form.instance.pk
+                                           }
+                                       ), 
+                                       form.cleaned_data['titulo']
+                                       ) + " ha sido actualizado exitosamente.")
+               
                return redirect('biblioteca:libro_listar_function')
      else:
                form = LibroForm(instance=libro)
@@ -47,6 +74,9 @@ def eliminar_libros(request, pk):
      libro = Libro.objects.get(pk=pk)
      if request.method == 'POST':
           libro.delete()
+
+          messages.success(request, 'El libro fue eliminado exitosamente.')
+
           return redirect('biblioteca:libro_listar_function')
      else:
           return render(request, 'libros/libro_delete.html', {
